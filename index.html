@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Dashboard Proposal — Ideafruit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orchard:#2F4A3C; --leaf:#5B8266; --bark:#6B5740; --crate:#F4EFE2;
+    --apple:#C0432F; --offwhite:#FBF9F3; --ink:#22301F; --line: rgba(47,74,60,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--offwhite);color:var(--ink);font-family:'IBM Plex Sans', sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  .top-bar{background:var(--orchard);color:var(--crate);font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.06em;padding:10px 0;}
+  .top-bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .top-bar span{opacity:0.75;} .top-bar strong{color:#E8C36B;opacity:1;}
+  .hero{background:var(--orchard);color:var(--offwhite);padding:64px 0 56px;}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:48px;flex-wrap:wrap;}
+  .brand-mark{font-family:'Fraunces', serif;font-weight:700;font-size:16px;letter-spacing:0.01em;}
+  .brand-mark span{color:#E8C36B;}
+  .prepared-for{text-align:right;font-size:13px;color:rgba(251,249,243,0.65);}
+  .prepared-for strong{display:block;color:var(--offwhite);font-size:14px;font-weight:600;margin-bottom:2px;}
+  .hero-eyebrow{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#E8C36B;margin-bottom:18px;}
+  .hero h1{font-family:'Fraunces', serif;font-weight:600;font-size:clamp(30px, 4.6vw, 50px);line-height:1.12;letter-spacing:-0.01em;max-width:760px;margin-bottom:22px;}
+  .hero h1 em{font-style:italic;color:#E8C36B;}
+  .hero-sub{font-size:17px;color:rgba(251,249,243,0.78);max-width:580px;}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);margin-top:48px;border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);}
+  @media (max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--orchard);padding:20px 18px;}
+  .stat .num{font-family:'Fraunces', serif;font-weight:700;font-size:25px;color:#E8C36B;}
+  .stat .lbl{font-size:11.5px;color:rgba(251,249,243,0.6);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;}
+  .section-nav{background:var(--offwhite);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(6px);}
+  .section-nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:14px 32px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;letter-spacing:0.04em;}
+  .section-nav a{color:var(--bark);text-decoration:none;white-space:nowrap;text-transform:uppercase;}
+  .section-nav a:hover{color:var(--apple);}
+  section{padding:80px 0;}
+  section.tight{padding:60px 0;}
+  .section-tag{font-family:'IBM Plex Mono', monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--apple);display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .section-tag::before{content:'';width:24px;height:1px;background:var(--apple);}
+  h2{font-family:'Fraunces', serif;font-weight:600;font-size:clamp(25px,3.2vw,36px);letter-spacing:-0.01em;margin-bottom:18px;color:var(--orchard);max-width:720px;}
+  .lede{font-size:16.5px;color:var(--bark);max-width:640px;margin-bottom:8px;}
+  hr.divider{border:none;border-top:1px dashed var(--line);margin:0;}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:44px;border:1px solid var(--line);}
+  @media (max-width:760px){.problem-grid{grid-template-columns:1fr;}}
+  .problem-card{background:var(--offwhite);padding:28px 26px;}
+  .problem-card .tag-id{font-family:'IBM Plex Mono', monospace;font-size:11px;color:var(--apple);letter-spacing:0.08em;margin-bottom:14px;display:block;}
+  .problem-card h3{font-family:'Fraunces', serif;font-size:18px;font-weight:600;color:var(--orchard);margin-bottom:10px;}
+  .problem-card p{font-size:14.5px;color:var(--bark);}
+  .module-list{margin-top:40px;border-top:1px solid var(--line);}
+  .module{display:grid;grid-template-columns:64px 1fr 1fr;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;}
+  @media (max-width:760px){.module{grid-template-columns:1fr;gap:10px;}}
+  .module-num{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--apple);padding-top:3px;}
+  .module h3{font-family:'Fraunces', serif;font-size:18px;font-weight:600;color:var(--orchard);margin-bottom:8px;}
+  .module .module-desc p{font-size:14.5px;color:var(--bark);}
+  .module-right{font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+  .module-right .right-label{font-family:'IBM Plex Mono', monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--leaf);margin-bottom:8px;display:block;}
+  .module-right ul{padding-left:18px;}
+  .module-right li{margin-bottom:5px;font-size:13.5px;color:var(--bark);}
+  .align-band{background:var(--orchard);color:var(--offwhite);}
+  .align-card{border-left:2px solid var(--apple);padding-left:22px;margin-top:36px;max-width:680px;}
+  .align-card .quote-tag{font-family:'IBM Plex Mono', monospace;font-size:11px;color:#E8C36B;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;display:block;}
+  .align-card blockquote{font-family:'Fraunces', serif;font-style:italic;font-size:19px;font-weight:500;line-height:1.4;margin-bottom:14px;color:#fff;}
+  .align-card p{font-size:14.5px;color:rgba(251,249,243,0.7);}
+  .roadmap{margin-top:44px;position:relative;}
+  .roadmap::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:var(--line);}
+  .phase{display:grid;grid-template-columns:28px 1fr;gap:24px;padding-bottom:34px;position:relative;}
+  .phase:last-child{padding-bottom:0;}
+  .phase-dot{width:28px;height:28px;border-radius:50%;background:var(--offwhite);border:2px solid var(--apple);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono', monospace;font-size:11px;font-weight:600;color:var(--apple);z-index:1;}
+  .phase-meta{display:flex;gap:14px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap;}
+  .phase h3{font-family:'Fraunces', serif;font-size:17px;font-weight:600;color:var(--orchard);}
+  .phase-time{font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:var(--leaf);background:rgba(91,130,102,0.12);padding:2px 9px;border-radius:20px;}
+  .phase p{font-size:14.5px;color:var(--bark);max-width:600px;}
+  .cta{background:var(--orchard);color:var(--offwhite);text-align:center;padding:80px 0;}
+  .cta .section-tag{justify-content:center;color:#E8C36B;} .cta .section-tag::before{display:none;}
+  .cta h2{color:var(--offwhite);margin:0 auto 16px;max-width:600px;text-align:center;}
+  .cta p{color:rgba(251,249,243,0.7);max-width:520px;margin:0 auto 36px;}
+  .cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{font-family:'IBM Plex Mono', monospace;font-size:13px;letter-spacing:0.04em;text-decoration:none;padding:14px 28px;border-radius:5px;display:inline-block;}
+  .btn-primary{background:#E8C36B;color:#22301F;font-weight:600;}
+  footer{background:var(--orchard);border-top:1px solid rgba(255,255,255,0.08);padding:26px 0;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'IBM Plex Mono', monospace;font-size:11.5px;color:rgba(251,249,243,0.45);}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="wrap">
+    <span>PROPOSAL REF: <strong>MATH-IDEAFRUIT-0627</strong></span>
+    <span>ROUTE: <strong>SORTER DATA → LIVE YIELD DASHBOARD</strong></span>
+    <span>ISSUED: <strong>27 JUN 2026</strong></span>
+    <span>PREPARED BY: <strong>MA TECHHUB</strong></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand-mark">MA <span>TECH</span>HUB</div>
+      <div class="prepared-for"><strong>Ideafruit (PTY) LTD</strong>Attn: Oliver Wood, Managing Director</div>
+    </div>
+    <div class="hero-eyebrow">Proposal · Packhouse Yield & Traceability Intelligence</div>
+    <h1>180 tons of fruit sorted daily. <em>Where does that data actually go?</em></h1>
+    <p class="hero-sub">A live dashboard built on top of your existing pre-sorter, packing line, and cold storage data — so yield, grade-out rates, and storage utilisation are visible the moment they happen, not reconstructed after the season.</p>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">180t</div><div class="lbl">Sorted per day</div></div>
+      <div class="stat"><div class="num">220t</div><div class="lbl">Packed per day</div></div>
+      <div class="stat"><div class="num">26,000t</div><div class="lbl">Cold storage capacity</div></div>
+      <div class="stat"><div class="num">800ha</div><div class="lbl">Orchards in production</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="wrap">
+    <a href="#problem">The Problem</a>
+    <a href="#solution">The Solution</a>
+    <a href="#modules">Dashboard Modules</a>
+    <a href="#alignment">Why This Fits</a>
+    <a href="#roadmap">Rollout Plan</a>
+  </div>
+</nav>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-tag">01 · The Problem</div>
+    <h2>The sorter knows everything about every apple. Management finds out weeks later.</h2>
+    <p class="lede">Your pre-sorter already captures size, colour, and quality for 180 tons of fruit every single day. That's an extraordinary amount of operational intelligence — but if it's locked inside the sorter's own software, disconnected from a management view, it's not actually being used to make decisions in real time.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="tag-id">GAP / 01</span>
+        <h3>Sorter data, siloed</h3>
+        <p>Grade-out and yield data lives in the pre-sorter's own system — not connected to a dashboard that shows trends across orchards, varieties, or weeks.</p>
+      </div>
+      <div class="problem-card">
+        <span class="tag-id">GAP / 02</span>
+        <h3>Cold storage utilisation is reactive</h3>
+        <p>With 26,000 tons of CA storage and 2,500 pallets of force-cooling capacity, knowing exactly how full you are — by variety, by customer order — shouldn't require a manual stock check.</p>
+      </div>
+      <div class="problem-card">
+        <span class="tag-id">GAP / 03</span>
+        <h3>Traceability exists, but isn't a live view</h3>
+        <p>Every carton is barcoded with orchard and production unit detail — exactly the data a live traceability dashboard needs, currently captured but not surfaced anywhere management can see at a glance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="solution">
+  <div class="wrap">
+    <div class="section-tag">02 · The Solution</div>
+    <h2>One dashboard, built on data your sorter and packing lines already produce.</h2>
+    <p class="lede">No new hardware, no change to your packing lines, sorter, or barcode system. This pulls from what's already being captured and turns it into something Oliver, Frank's pack shed team, and the marketing division can all check live.</p>
+  </div>
+</section>
+
+<section id="modules" class="tight">
+  <div class="wrap">
+    <div class="section-tag">Dashboard Modules</div>
+    <h2>Four modules built around your actual packhouse flow.</h2>
+    <div class="module-list">
+      <div class="module">
+        <div class="module-num">01</div>
+        <div class="module-desc"><h3>Live Yield & Grade-Out Dashboard</h3><p>Sorter output by size, colour, and quality grouping — visible in real time across the day, the week, and the season, instead of locked inside the sorter's own interface.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Sorter data disconnected from management view</li><li>Grade trends discovered only at season's end</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">02</div>
+        <div class="module-desc"><h3>Cold Storage Utilisation Tracker</h3><p>Live view of your 26,000-ton CA complex — capacity used by variety, force-cooling queue status, and pallets ready for dispatch.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Manual stock checks across the cooling complex</li><li>Guesswork on available capacity for incoming fruit</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">03</div>
+        <div class="module-desc"><h3>Traceability & Compliance View</h3><p>Every carton's orchard, production unit, and packing detail surfaced live — turning your existing barcode traceability into an instant audit-ready dashboard for BRC and customer compliance checks.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Manual traceability lookups for audits</li><li>Compliance prep done from scratch each time</li></ul></div>
+      </div>
+      <div class="module">
+        <div class="module-num">04</div>
+        <div class="module-desc"><h3>Market & Customer Allocation View</h3><p>Which grades and volumes are heading to which markets — UK, Europe, Far East, Middle East — giving the marketing team a live operational view to match against demand.</p></div>
+        <div class="module-right"><span class="right-label">Replaces</span><ul><li>Manual coordination between pack shed and marketing</li><li>Allocation decisions made without live production data</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alignment" class="align-band">
+  <div class="wrap">
+    <div class="section-tag">03 · Why This Fits</div>
+    <h2 style="color:#fff">"Knowing exactly what groupings we have available" — that's already your stated goal.</h2>
+    <div class="align-card">
+      <span class="quote-tag">Your own description of the sorter</span>
+      <blockquote>"This allows us to know exactly what groupings we have available, which can then be allocated to the right markets at the right time."</blockquote>
+      <p>That's precisely what a live dashboard delivers — not a new capability, but making the capability you've already built actually visible to the people allocating fruit to markets each day.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="section-tag">04 · Rollout Plan</div>
+    <h2>Phased, with zero disruption to the packing lines.</h2>
+    <div class="roadmap">
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Discovery & Sorter Data Mapping</h3><span class="phase-time">Week 1</span></div><p>Sit with Frank's pack shed team to understand exactly how sorter and packing data currently flows — no changes made yet.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Pilot — Live Yield & Grade-Out Dashboard</h3><span class="phase-time">Weeks 2–3</span></div><p>Live module connected to a real sorting run, used alongside your current process until it's trusted.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-content"><div class="phase-meta"><h3>Full Rollout</h3><span class="phase-time">Weeks 4–6</span></div><p>Cold storage tracking, traceability view, and market allocation modules go live, with training for pack shed and marketing teams.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="section-tag">Next Step</div>
+    <h2>Let's map your packhouse data in a 20-minute call.</h2>
+    <p>No commitment — just a working session to see your sorting, cooling, and traceability data live on one dashboard.</p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="mailto:matechhubservices@gmail.com?subject=Operations%20Dashboard%20-%20Ideafruit">Book a discovery call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>MA TECHHUB · Sector Intelligence Platforms</span>
+    <span>Prepared for Ideafruit (PTY) LTD · Vyeboom, Western Cape</span>
+  </div>
+</footer>
+
+</body>
+</html>
